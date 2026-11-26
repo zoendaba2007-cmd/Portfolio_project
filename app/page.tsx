@@ -39,7 +39,7 @@ export default function Home() {
           </h1>
           <p className="mt-4 text-lg font-semibold text-ink">{site.tagline}</p>
           <p className="mt-3 max-w-md text-muted">
-            I am on the path to become a full-stack developer. I dive into looking for solutions to problems that may arise the in everyone's daily life.
+            I am on the path to become a full-stack developer. I dive into looking for solutions to problems that may arise in everyone&apos;s daily life.
             I am someone who always checkes in on the team and makes sure that everyone is on the same page, so we can all reach our goals.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -54,34 +54,57 @@ export default function Home() {
           <ButtonLink href="/contact" variant="outline">Contact me</ButtonLink>
           <CvLink />
         </div>
-        <div
-          aria-hidden="true"
-          className="flex aspect-square max-w-sm items-center justify-center rounded-2xl bg-gradient-to-br from-amethyst/30 to-tint font-mono text-xs text-muted"
+        <section
+          aria-labelledby="stack-heading"
+          className="flex aspect-square max-w-sm flex-col items-center justify-center rounded-2xl bg-gradient-to-br from-amethyst/30 to-tint p-8 text-center"
         >
-          [Image]
-        </div>
+          <h2
+            id="stack-heading"
+            className="font-display text-2xl font-semibold text-ink"
+          >
+            My stack
+          </h2>
+          <ul className="mt-6 flex flex-wrap justify-center gap-3">
+            {["Next.js", "React", "Supabase", "TypeScript"].map((technology) => (
+              <li
+                key={technology}
+                className="rounded-full border border-line bg-white/80 px-4 py-2 text-sm font-semibold text-ink"
+              >
+                {technology}
+              </li>
+            ))}
+          </ul>
+        </section>
       </Container>
 
       <section className="border-y border-line bg-tint">
         <Container className="py-12">
           <Eyebrow>Key achievements</Eyebrow>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            {["Milestone", "Impact"].map((label) => (
-              <article
-                key={label}
-                className="rounded-lg border border-line bg-white p-5"
-              >
-                <h2 className="font-display text-2xl font-semibold text-ink">
-                  [{label}]
-                </h2>
-                <h3 className="mt-2 text-sm font-semibold text-ink">
-                  [Achievement headline]
-                </h3>
-                <p className="mt-1 text-sm text-muted">
-                  [Highlight a meaningful launch, award, or contribution.]
-                </p>
-              </article>
-            ))}
+            <article className="rounded-lg border border-line bg-white p-5">
+              <h2 className="font-display text-2xl font-semibold text-ink">
+                Learning milestone
+              </h2>
+              <h3 className="mt-2 text-sm font-semibold text-ink">
+                A one-year programming course
+              </h3>
+              <p className="mt-1 text-sm text-muted">
+                Building my foundation in HTML, CSS, JavaScript, Python,
+                databases and React.
+              </p>
+            </article>
+            <article className="rounded-lg border border-line bg-white p-5">
+              <h2 className="font-display text-2xl font-semibold text-ink">
+                Technical project
+              </h2>
+              <h3 className="mt-2 text-sm font-semibold text-ink">
+                Portfolio and full-stack projects
+              </h3>
+              <p className="mt-1 text-sm text-muted">
+                Created and deployed a Next.js portfolio with Supabase data,
+                authentication, protected admin tools and Row Level Security.
+              </p>
+            </article>
           </div>
         </Container>
       </section>
