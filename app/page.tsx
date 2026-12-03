@@ -9,6 +9,7 @@ import { getProjects } from "@/lib/projects";
 import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 import CvLink from "@/components/CvLink";
+import Image from "next/image";
 
 export const metadata = pageMeta({
   title: "Home",
@@ -47,22 +48,20 @@ export default function Home() {
             <ButtonLink href="/contact" variant="outline">
               Contact me
             </ButtonLink>
+            <CvLink />
           </div>
-        </div>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <ButtonLink href="/projects">View projects</ButtonLink>
-          <ButtonLink href="/contact" variant="outline">Contact me</ButtonLink>
-          <CvLink />
         </div>
         <div
           className="overflow-hidden rounded-2xl"
           aria-label="Portrait or portfolio image"
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <Image
             src="/images/image.png"
             alt="Zoë Ndaba portfolio"
-            className="aspect-square w-full max-w-sm object-cover"
+            width={361}
+            height={256}
+            sizes="(max-width: 768px) 100vw, 384px"
+            className="aspect-[361/256] w-full max-w-sm object-cover"
           />
         </div>
       </Container>

@@ -21,6 +21,9 @@ export type Project = {
 export const PROJECT_COLUMNS =
   "id,slug,title,summary,problem,role,stack,next_steps,live_url,repo_url,video_url,image_url,screenshots,is_capstone,sort_order";
 
+export const PROJECT_CARD_COLUMNS =
+  "id,slug,title,summary,image_url,screenshots,is_capstone,sort_order,live_url,repo_url";
+
 export type Screenshot = { src: string; alt: string };
 
 // Stored as "path-or-url | alt text", one per entry
@@ -34,7 +37,7 @@ export async function getProjects(): Promise<Project[]> {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("projects")
-    .select(PROJECT_COLUMNS)
+    .select(PROJECT_CARD_COLUMNS)
     .order("is_capstone", { ascending: false })
     .order("sort_order", { ascending: true })
     .order("created_at", { ascending: false });

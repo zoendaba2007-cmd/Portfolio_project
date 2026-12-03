@@ -5,6 +5,7 @@ import Container from "@/components/Container";
 import Eyebrow from "@/components/Eyebrow";
 import { pageMeta } from "@/lib/seo";
 import { getProjectBySlug, parseScreenshot } from "@/lib/projects";
+import Image from "next/image";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -112,12 +113,13 @@ export default async function CaseStudy({ params }: Props) {
           <div className="mt-4 space-y-6">
             {shots.map((shot) => (
               <figure key={shot.src}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Image
                   src={shot.src}
                   alt={shot.alt}
-                  loading="lazy"
-                  className="w-full rounded-lg border border-line"
+                  width={1200}
+                  height={675}
+                  sizes="(max-width: 768px) 100vw, 768px"
+                  className="h-auto w-full rounded-lg border border-line"
                 />
               </figure>
             ))}

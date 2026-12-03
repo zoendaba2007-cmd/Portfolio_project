@@ -93,3 +93,6 @@ revoke execute on function public.limit_contact_messages() from public, anon, au
 create trigger contact_messages_rate_limit
   before insert on public.contact_messages
   for each row execute function public.limit_contact_messages();
+
+create index if not exists projects_featured_order_idx
+  on public.projects (is_capstone desc, sort_order asc, created_at desc);

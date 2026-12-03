@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { parseScreenshot, type Project } from "@/lib/projects";
 
 export default function ProjectCard({ project }: { project: Project }) {
@@ -11,13 +12,15 @@ export default function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="overflow-hidden rounded-lg border border-line bg-white">
       {thumb ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={thumb}
-          alt={`Screenshot of ${project.title}`}
-          loading="lazy"
-          className="aspect-video w-full object-cover"
-        />
+        <div className="relative aspect-video">
+          <Image
+            src={thumb}
+            alt={`Screenshot of ${project.title}`}
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="object-cover"
+          />
+        </div>
       ) : (
         <div
           aria-hidden="true"
