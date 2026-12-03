@@ -60,8 +60,8 @@ export default function Home() {
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/images/my-project.png"
-            alt="Medic Clinic project"
+            src="/images/image.png"
+            alt="Zoë Ndaba portfolio"
             className="aspect-square w-full max-w-sm object-cover"
           />
         </div>
