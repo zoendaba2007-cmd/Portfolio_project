@@ -54,27 +54,17 @@ export default function Home() {
           <ButtonLink href="/contact" variant="outline">Contact me</ButtonLink>
           <CvLink />
         </div>
-        <section
-          aria-labelledby="stack-heading"
-          className="flex aspect-square max-w-sm flex-col items-center justify-center rounded-2xl bg-gradient-to-br from-amethyst/30 to-tint p-8 text-center"
+        <div
+          className="overflow-hidden rounded-2xl"
+          aria-label="Portrait or portfolio image"
         >
-          <h2
-            id="stack-heading"
-            className="font-display text-2xl font-semibold text-ink"
-          >
-            My stack
-          </h2>
-          <ul className="mt-6 flex flex-wrap justify-center gap-3">
-            {["Next.js", "React", "Supabase", "TypeScript"].map((technology) => (
-              <li
-                key={technology}
-                className="rounded-full border border-line bg-white/80 px-4 py-2 text-sm font-semibold text-ink"
-              >
-                {technology}
-              </li>
-            ))}
-          </ul>
-        </section>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/my-project.png"
+            alt="Medic Clinic project"
+            className="aspect-square w-full max-w-sm object-cover"
+          />
+        </div>
       </Container>
 
       <section className="border-y border-line bg-tint">
