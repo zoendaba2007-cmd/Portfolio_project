@@ -5,6 +5,7 @@ import CTABand from "@/components/CTABand";
 import Eyebrow from "@/components/Eyebrow";
 import ProjectCard from "@/components/ProjectCard";
 import Link from "next/link";
+import Image from "next/image";
 import { getProjects } from "@/lib/projects";
 import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -54,11 +55,15 @@ export default function Home() {
           className="overflow-hidden rounded-2xl"
           aria-label="Portrait or portfolio image"
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/image.png"
+          <Image
+            src="/images/image.webp"
             alt="Zoë Ndaba portfolio"
-            className="aspect-square w-full max-w-sm object-cover"
+            width={361}
+            height={256}
+            sizes="(max-width: 768px) 100vw, 384px"
+            quality={82}
+            preload
+            className="aspect-[361/256] w-full max-w-sm object-cover"
           />
         </div>
       </Container>
