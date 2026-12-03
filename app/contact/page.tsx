@@ -18,8 +18,7 @@ export default function Contact() {
         Let’s talk.
       </h1>
       <p className="mt-4 max-w-xl text-muted">
-        [Add a short welcome for potential collaborators and employers. Mention
-        the opportunities you would like to hear about.]
+        Get in touch if you would like to contact me.
       </p>
 
       <div className="mt-10 grid gap-10 md:grid-cols-[1fr_1.6fr]">
@@ -51,21 +50,6 @@ export default function Contact() {
                   className="inline-flex min-h-11 items-center text-lg font-semibold text-primary underline"
                 >
                   {site.githubLabel} <span aria-hidden="true">↗</span>
-                </a>
-              </dd>
-            </div>
-            <div>
-              <dt className="font-mono text-xs uppercase tracking-widest text-muted">
-                LinkedIn
-              </dt>
-              <dd>
-                <a
-                  href={site.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center text-lg font-semibold text-primary underline"
-                >
-                  {site.linkedinLabel} <span aria-hidden="true">↗</span>
                 </a>
               </dd>
             </div>
