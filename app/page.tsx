@@ -9,7 +9,6 @@ import { getProjects } from "@/lib/projects";
 import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 import CvLink from "@/components/CvLink";
-import Image from "next/image";
 
 export const metadata = pageMeta({
   title: "Home",
@@ -55,13 +54,11 @@ export default function Home() {
           className="overflow-hidden rounded-2xl"
           aria-label="Portrait or portfolio image"
         >
-          <Image
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
             src="/images/image.png"
             alt="Zoë Ndaba portfolio"
-            width={361}
-            height={256}
-            sizes="(max-width: 768px) 100vw, 384px"
-            className="aspect-[361/256] w-full max-w-sm object-cover"
+            className="aspect-square w-full max-w-sm object-cover"
           />
         </div>
       </Container>
